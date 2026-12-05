@@ -70,8 +70,10 @@ execFileSync("tar", ["-czf", archivePath, "-C", payload, "."], { timeout: 300000
 const archiveData = readFileSync(archivePath);
 const archiveSha = createHash("sha256").update(archiveData).digest("hex");
 
-// 3MB 分片（与线上 0.21.155 保持同一格式与大小，保证 app-update.js 行为一致）
-const SHARD_BYTES = 3 * 1024 * 1024;
+// 1MB 分片：国内经代理向 GitHub 推送大对象易触发 HTTP 408（上传超时），
+// 分片越小单次推送越快、成功率越高。app-update.js 按 parts 清单逐片下载并校验，
+// 分片数量与大小不固定，无需改动更新器。
+const SHARD_BYTES = 1024 * 1024;
 const partsDir = resolve(releaseDir, "parts");
 rmSync(partsDir, { recursive: true, force: true });
 mkdirSync(partsDir, { recursive: true });

@@ -3,54 +3,129 @@
   "app": "hermes-agent",
   "version": "0.21.158",
   "ref": "v0.21.158",
-  "published_at": "2026-12-05T13:33:08.454Z",
+  "published_at": "2026-12-05T13:58:12.248Z",
   "notes": "修复多微信：移除平台级 weixin profile_routes（它会强制所有微信进同一 profile，导致主/副微信共用模型、只有最后配置的生效、无法同时使用）；每个微信独立 profile 生效；切换服务商时模型自动对应；活跃 Profile 指向微信实例时自动切回 default；核心更新支持代理并显示应用版本。",
   "update_kind": "incremental",
   "html_url": "https://github.com/wenming758/fnos-hermes-agent-dual-wechat/tree/v0.21.158",
   "archive": {
     "path": "release/payload-0.21.158.tar.gz",
-    "size": 23465122,
-    "sha256": "7440a4d0d35d8e0f4d714383b0a04595dd79ede2e6a0563be10b2d7f946732e3",
+    "size": 23465144,
+    "sha256": "512dbff53843ec0ea0ddbc9e227afc4bf1f8b6ba8cf66a9662121514c2936718",
     "parts": [
       {
         "path": "release/parts/payload-0.21.158.tar.gz.part01",
-        "size": 3145728,
-        "sha256": "b79253a763d9b49edcc76f1df605fbe20724f65604b5953df0a45605d470c3c4"
+        "size": 1048576,
+        "sha256": "9edb6fd161a7b790dafd80410bb3ac7f41fd5219c9d6c68e19954c537cf4d59a"
       },
       {
         "path": "release/parts/payload-0.21.158.tar.gz.part02",
-        "size": 3145728,
-        "sha256": "6e32ecd74ad0092b7db8dd7b0c5e7e6a086c4213b028d2d9410943ef8601123f"
+        "size": 1048576,
+        "sha256": "edf920984759ee667fa1b95f790c282f584521a903b24db7340526c6041e428e"
       },
       {
         "path": "release/parts/payload-0.21.158.tar.gz.part03",
-        "size": 3145728,
-        "sha256": "e75d4c21259964e793c031b7b07577316e7adfbbbed92b61bc8a7ee6d5dea30a"
+        "size": 1048576,
+        "sha256": "35732ea56e2cd8dd530721641ff28e9711559f0ba4ef09281419998f1bb789af"
       },
       {
         "path": "release/parts/payload-0.21.158.tar.gz.part04",
-        "size": 3145728,
-        "sha256": "4f921fc1404e1a58dac3072cce2c70aae2e29fd8b5ae45a8c6d919e2d5c16c4a"
+        "size": 1048576,
+        "sha256": "dab1a94970bc2a1d392e8a9caa4b2496698892fdb84596bb91eeb5b657eeaa22"
       },
       {
         "path": "release/parts/payload-0.21.158.tar.gz.part05",
-        "size": 3145728,
-        "sha256": "b1e36b9b19fae9779407ec1439a0fd797dfeb775dcdf11c27486e99c4b55560e"
+        "size": 1048576,
+        "sha256": "9732c252f0a8c72a3c747d41fcaacfcfcfa15acca23a064c900b326011c2887c"
       },
       {
         "path": "release/parts/payload-0.21.158.tar.gz.part06",
-        "size": 3145728,
-        "sha256": "0498f54cf308b0add99b824731d97bd39d5e66208acdb1e78f7d7a03d57c5363"
+        "size": 1048576,
+        "sha256": "9b1a0b1a70f60742388e4bd265f968c494be8e3019af04a0ec4139075d315085"
       },
       {
         "path": "release/parts/payload-0.21.158.tar.gz.part07",
-        "size": 3145728,
-        "sha256": "a22da73e748171e92d5ae2fcc82d7302e030efc9303bf2e44a928f6b68162182"
+        "size": 1048576,
+        "sha256": "e0a40917df644d2f0e548197d825b2feeaa91316efe424feefa4f1c7829ed6d0"
       },
       {
         "path": "release/parts/payload-0.21.158.tar.gz.part08",
-        "size": 1445026,
-        "sha256": "d1d6b02b06c5c222722a05ac44a2a0ee1693b63fc0740aecf22854db65d155ab"
+        "size": 1048576,
+        "sha256": "97be546bec4b011cae7c4648bb2a1d76791b764a367d5fc84883a9f0d3c017d1"
+      },
+      {
+        "path": "release/parts/payload-0.21.158.tar.gz.part09",
+        "size": 1048576,
+        "sha256": "5b6d5f9d101ef18015cf025097b303fae1cefd8d37027e2534858eabf5278377"
+      },
+      {
+        "path": "release/parts/payload-0.21.158.tar.gz.part10",
+        "size": 1048576,
+        "sha256": "497685ffd85b12fe34268038c9b7e778e08da1de07ea00a7e2a7e524140170c2"
+      },
+      {
+        "path": "release/parts/payload-0.21.158.tar.gz.part11",
+        "size": 1048576,
+        "sha256": "6c90737f26b0b184b52594a2bfa2b9b4c4e064c925046c1fc8fb9eb317fd35c3"
+      },
+      {
+        "path": "release/parts/payload-0.21.158.tar.gz.part12",
+        "size": 1048576,
+        "sha256": "44b52a101e883d76fddb17999005d97c6f4e35eeb34ff96f3a53cb927a9c6954"
+      },
+      {
+        "path": "release/parts/payload-0.21.158.tar.gz.part13",
+        "size": 1048576,
+        "sha256": "0535a91801c8fe6848f00ab3635ac4ffd60db7c5836b20e26d1a174f252c15c3"
+      },
+      {
+        "path": "release/parts/payload-0.21.158.tar.gz.part14",
+        "size": 1048576,
+        "sha256": "358f83d31e87ceb251cd3a481cbae3fc8d10929a22e2ec974ddd8a110a817159"
+      },
+      {
+        "path": "release/parts/payload-0.21.158.tar.gz.part15",
+        "size": 1048576,
+        "sha256": "87e05bf9d67d27590c95af69a20751ad3b59c9b6e98ab4044ddbee8ed6de3f8d"
+      },
+      {
+        "path": "release/parts/payload-0.21.158.tar.gz.part16",
+        "size": 1048576,
+        "sha256": "31bce13d4921ad626d8d73ba26a4c2ca712d0a9040fef4fe30ef4d6574b36541"
+      },
+      {
+        "path": "release/parts/payload-0.21.158.tar.gz.part17",
+        "size": 1048576,
+        "sha256": "b1c4a1f9200b33702d5e7bb4de736224ecf02e6b13fa9e7ed5174f15c00e04ce"
+      },
+      {
+        "path": "release/parts/payload-0.21.158.tar.gz.part18",
+        "size": 1048576,
+        "sha256": "84daccc9170b977155271bfb7de2234bbdc247145e323c766f5bd6faf199ef69"
+      },
+      {
+        "path": "release/parts/payload-0.21.158.tar.gz.part19",
+        "size": 1048576,
+        "sha256": "127e7a029e69dde891ce421472f5f787f4cec66d6f2a66a3f563cd50f4fc7bdf"
+      },
+      {
+        "path": "release/parts/payload-0.21.158.tar.gz.part20",
+        "size": 1048576,
+        "sha256": "3f3357dea84cbea96c18282c10a8c1f43d5a7be0fb7a8dc14e332fdca30c7120"
+      },
+      {
+        "path": "release/parts/payload-0.21.158.tar.gz.part21",
+        "size": 1048576,
+        "sha256": "d72f99a572a14008b1ac795f6b516bd52c018b384261da52397ffe45229436ef"
+      },
+      {
+        "path": "release/parts/payload-0.21.158.tar.gz.part22",
+        "size": 1048576,
+        "sha256": "ea0979e97c15ec6fc376dc35817e6a9bee538c49d1cfc1583f5c842dcb762a0f"
+      },
+      {
+        "path": "release/parts/payload-0.21.158.tar.gz.part23",
+        "size": 396472,
+        "sha256": "7c3f44440b17ed39351e2b8f088268ed74abe68ad22b05240683dea02b5b669a"
       }
     ]
   },
