@@ -97,7 +97,7 @@ const latest = {
   version,
   ref,
   published_at: new Date().toISOString(),
-  notes: "修复多微信（主+副 profile）共用同一模型 provider+API key 时，并发请求触发 provider 限流（rate-limiting）的问题：同 key 的模型请求在 gateway 进程内按 provider+key 串行化排队。",
+  notes: "修复多微信：移除平台级 weixin profile_routes（它会强制所有微信进同一 profile，导致主/副微信共用模型、只有最后配置的生效、无法同时使用）；每个微信独立 profile 生效；切换服务商时模型自动对应；活跃 Profile 指向微信实例时自动切回 default；核心更新支持代理并显示应用版本。",
   update_kind: "incremental",
   html_url: `https://github.com/wenming758/fnos-hermes-agent-dual-wechat/tree/${ref}`,
   archive: {
