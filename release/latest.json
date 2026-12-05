@@ -10,7 +10,49 @@
   "archive": {
     "path": "release/payload-0.21.155.tar.gz",
     "size": 23449810,
-    "sha256": "35a045ea58c6470fcc5d91fbec3781eaa8b9d6f9810126ccf3fd2a05e8e2678e"
+    "sha256": "35a045ea58c6470fcc5d91fbec3781eaa8b9d6f9810126ccf3fd2a05e8e2678e",
+    "parts": [
+      {
+        "path": "release/parts/payload-0.21.155.tar.gz.part01",
+        "size": 3145728,
+        "sha256": "7ba75ff564dbfa472269f33d51cd22bc6b44862eae5774412f645b9a10a0f377"
+      },
+      {
+        "path": "release/parts/payload-0.21.155.tar.gz.part02",
+        "size": 3145728,
+        "sha256": "974a60377a6b6e73345bf7be5676255fb52e7816d14ac8793cdf5a2f555aa6a9"
+      },
+      {
+        "path": "release/parts/payload-0.21.155.tar.gz.part03",
+        "size": 3145728,
+        "sha256": "00197af7f3a7f177543bb194b4a6eb628dc91ffef12055d7855d31d50b98778f"
+      },
+      {
+        "path": "release/parts/payload-0.21.155.tar.gz.part04",
+        "size": 3145728,
+        "sha256": "b26b06c757443460cd26537871de50c26fb158878b285fa977a78f8ee5ab42e9"
+      },
+      {
+        "path": "release/parts/payload-0.21.155.tar.gz.part05",
+        "size": 3145728,
+        "sha256": "2f8f078f36c6f81c3227ff7144358d04e80a0913f9546d21b7d3d45d0acb53fb"
+      },
+      {
+        "path": "release/parts/payload-0.21.155.tar.gz.part06",
+        "size": 3145728,
+        "sha256": "4a1fbb2532248bbcf694ff1341c093b2c234cd8b68cdef00bdcd935e106883c6"
+      },
+      {
+        "path": "release/parts/payload-0.21.155.tar.gz.part07",
+        "size": 3145728,
+        "sha256": "eb7a0fb2385d1781364ccb625506d80e86079c667c52339d6cf4fa4c41b68624"
+      },
+      {
+        "path": "release/parts/payload-0.21.155.tar.gz.part08",
+        "size": 1429714,
+        "sha256": "4f119c7f750a80f8ef373f8a8ae05b7d4a0bf948f649368c134ded114084c9c6"
+      }
+    ]
   },
   "files": [
     {

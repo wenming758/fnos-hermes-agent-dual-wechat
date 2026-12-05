@@ -1,5 +1,6 @@
-payload/
-parts/
+/payload/
+/parts/
+release/*.tar.gz
 .env
 *.fpk
 *.log
