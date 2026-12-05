@@ -1,0 +1,10 @@
+payload/
+parts/
+.env
+*.fpk
+*.log
+__pycache__/
+node_modules/
+state.db
+monitor.token
+.DS_Store
