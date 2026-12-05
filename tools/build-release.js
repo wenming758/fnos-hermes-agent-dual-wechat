@@ -58,15 +58,38 @@ function walk(dir) {
 for (const root of managedRoots) walk(resolve(payload, root));
 files.sort((a, b) => a.path.localeCompare(b.path));
 
-// GitHub raw 支持匿名下载 .html 和大文件，直接发布单个 tar.gz 更新包。
+// GitHub raw 支持匿名下载 .html 和大文件；这里同时发布整包与 3MB 分片。
+// app-update.js 优先走 archive.parts 逐片下载再 concat 校验（避免单连接大文件
+// 中断导致整包重下），整包 archive.path 作为兜底，二者 sha256 必须一致。
 const releaseDir = resolve(repoRoot, "release");
-rmSync(resolve(releaseDir, "parts"), { recursive: true, force: true });
-mkdirSync(releaseDir, { recursive: true });
 const archiveName = `payload-${version}.tar.gz`;
 const archivePath = resolve(releaseDir, archiveName);
 rmSync(archivePath, { force: true });
+mkdirSync(releaseDir, { recursive: true });
 execFileSync("tar", ["-czf", archivePath, "-C", payload, "."], { timeout: 300000 });
 const archiveData = readFileSync(archivePath);
+const archiveSha = createHash("sha256").update(archiveData).digest("hex");
+
+// 3MB 分片（与线上 0.21.155 保持同一格式与大小，保证 app-update.js 行为一致）
+const SHARD_BYTES = 3 * 1024 * 1024;
+const partsDir = resolve(releaseDir, "parts");
+rmSync(partsDir, { recursive: true, force: true });
+mkdirSync(partsDir, { recursive: true });
+const parts = [];
+let partIdx = 0;
+for (let off = 0; off < archiveData.length; off += SHARD_BYTES) {
+  partIdx += 1;
+  const chunk = archiveData.subarray(off, Math.min(off + SHARD_BYTES, archiveData.length));
+  const name = `payload-${version}.tar.gz.part${String(partIdx).padStart(2, "0")}`;
+  writeFileSync(resolve(partsDir, name), chunk);
+  parts.push({ path: `parts/${name}`, size: chunk.length, sha256: createHash("sha256").update(chunk).digest("hex") });
+}
+// 校验：分片 concat 还原必须与整包 size + sha256 完全一致，防止落盘不一致
+const reassembled = Buffer.concat(parts.map(p => readFileSync(resolve(partsDir, p.path.split("/").pop()))));
+const reSha = createHash("sha256").update(reassembled).digest("hex");
+if (reassembled.length !== archiveData.length || reSha !== archiveSha) {
+  throw new Error(`分片还原校验失败: size ${reassembled.length}/${archiveData.length} sha ${reSha}/${archiveSha}`);
+}
 
 const latest = {
   schema: 1,
@@ -74,13 +97,14 @@ const latest = {
   version,
   ref,
   published_at: new Date().toISOString(),
-  notes: "双微信修复与 GitHub 源码增量更新。只下载并覆盖变化文件，保留用户配置和会话。",
+  notes: "修复多微信（主+副 profile）共用同一模型 provider+API key 时，并发请求触发 provider 限流（rate-limiting）的问题：同 key 的模型请求在 gateway 进程内按 provider+key 串行化排队。",
   update_kind: "incremental",
   html_url: `https://github.com/wenming758/fnos-hermes-agent-dual-wechat/tree/${ref}`,
   archive: {
     path: `release/${archiveName}`,
     size: archiveData.length,
-    sha256: createHash("sha256").update(archiveData).digest("hex"),
+    sha256: archiveSha,
+    parts,
   },
   files,
 };
