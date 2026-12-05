@@ -82,7 +82,7 @@ for (let off = 0; off < archiveData.length; off += SHARD_BYTES) {
   const chunk = archiveData.subarray(off, Math.min(off + SHARD_BYTES, archiveData.length));
   const name = `payload-${version}.tar.gz.part${String(partIdx).padStart(2, "0")}`;
   writeFileSync(resolve(partsDir, name), chunk);
-  parts.push({ path: `parts/${name}`, size: chunk.length, sha256: createHash("sha256").update(chunk).digest("hex") });
+  parts.push({ path: `release/parts/${name}`, size: chunk.length, sha256: createHash("sha256").update(chunk).digest("hex") });
 }
 // 校验：分片 concat 还原必须与整包 size + sha256 完全一致，防止落盘不一致
 const reassembled = Buffer.concat(parts.map(p => readFileSync(resolve(partsDir, p.path.split("/").pop()))));

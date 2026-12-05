@@ -13,42 +13,42 @@
     "sha256": "4b958a68b6e13a8b9fad75e521b9fdfc8db0dcca6aaa99204dd8735b490ff9e1",
     "parts": [
       {
-        "path": "parts/payload-0.21.157.tar.gz.part01",
+        "path": "release/parts/payload-0.21.157.tar.gz.part01",
         "size": 3145728,
         "sha256": "eb44ab0e7a7c9264e5477aaa2a268b0d4014a84749d030a029d2f78bba13ca40"
       },
       {
-        "path": "parts/payload-0.21.157.tar.gz.part02",
+        "path": "release/parts/payload-0.21.157.tar.gz.part02",
         "size": 3145728,
         "sha256": "5c4f52370dd7739be1286a78b5d0cb36ac8cfadfe738c32a357da9eb7585dd35"
       },
       {
-        "path": "parts/payload-0.21.157.tar.gz.part03",
+        "path": "release/parts/payload-0.21.157.tar.gz.part03",
         "size": 3145728,
         "sha256": "668168afc70fdd3b36b4ffe7155b3fb5475f072caf09ca6b9748aba03c9dce6d"
       },
       {
-        "path": "parts/payload-0.21.157.tar.gz.part04",
+        "path": "release/parts/payload-0.21.157.tar.gz.part04",
         "size": 3145728,
         "sha256": "de7ddc7ced55f74733f5252c33c5a9628d1a675950bbc17d8f3354cf288dbd5f"
       },
       {
-        "path": "parts/payload-0.21.157.tar.gz.part05",
+        "path": "release/parts/payload-0.21.157.tar.gz.part05",
         "size": 3145728,
         "sha256": "93b1db6bcecfaed5a2e7ee19572227b4b709af08e312ca3f82f345361aa92327"
       },
       {
-        "path": "parts/payload-0.21.157.tar.gz.part06",
+        "path": "release/parts/payload-0.21.157.tar.gz.part06",
         "size": 3145728,
         "sha256": "808050559512c28abd2d89d724c4f8536caee9ea83cc744480fac05942417ad3"
       },
       {
-        "path": "parts/payload-0.21.157.tar.gz.part07",
+        "path": "release/parts/payload-0.21.157.tar.gz.part07",
         "size": 3145728,
         "sha256": "ee7b4a5e3efb8b8f5cfcbad8ac6ae1682561b881bbd718f9b4df643d0fb7174e"
       },
       {
-        "path": "parts/payload-0.21.157.tar.gz.part08",
+        "path": "release/parts/payload-0.21.157.tar.gz.part08",
         "size": 1439075,
         "sha256": "e861b77fa1a9ec3bace295a2f3d7c3d77caa9f6d8bd5474c76db6b723f1c231c"
       }
